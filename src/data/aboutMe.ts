@@ -112,10 +112,4 @@ export const ABOUT_COMMANDS: AboutCommand[] = [
       "LinkedIn: https://www.linkedin.com/in/danielle-sacks-34b7a2298/",
     ],
   },
-  {
-    command: "contact",
-    question: "How can I get in touch?",
-    aliases: ["email", "reach", "message", "hire", "get in touch"],
-    run: () => ['Switch to the "Contact Me" tab above to send a message.'],
-  },
 ];

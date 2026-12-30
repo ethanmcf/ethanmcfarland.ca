@@ -15,6 +15,9 @@ rate limit config) lives in the Worker's own environment, not here.
 
 ## How the contact form works
 
+> Currently disabled: the Contact Me tab is not shown in `src/layout/Terminal.tsx`.
+> The code is kept in `ContactMeTab.tsx` and `send-email.ts` so it can be re-enabled.
+
 1. The Contact Me tab in the terminal UI POSTs `{ email, message }` to `VITE_WORKER_URL`.
 2. That URL is a Cloudflare Worker (separate project, not in this repo) that:
    - Rate limits requests and returns `429` if you're sending too fast — the

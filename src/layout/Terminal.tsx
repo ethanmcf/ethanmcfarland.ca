@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Activity, Bot, ChevronDown, ChevronUp, Mail } from "lucide-react";
-import ContactMeTab from "./terminal/ContactMeTab";
+import { Activity, Bot, ChevronDown, ChevronUp, type LucideIcon } from "lucide-react";
 import AboutMeTab from "./terminal/AboutMeTab";
 import SystemStatusTab from "./terminal/SystemStatusTab";
 import { useIsMobile } from "../utils/useIsMobile";
@@ -8,10 +7,9 @@ import { useIsMobile } from "../utils/useIsMobile";
 const MIN_HEIGHT = 120;
 const MAX_HEIGHT = 560;
 
-type TabId = "contact" | "about" | "system";
+type TabId = "about" | "system";
 
-const TABS: { id: TabId; label: string; icon: typeof Mail }[] = [
-  { id: "contact", label: "CONTACT ME", icon: Mail },
+const TABS: { id: TabId; label: string; icon: LucideIcon }[] = [
   { id: "about", label: "ABOUT ME", icon: Bot },
   { id: "system", label: "SYSTEM STATUS", icon: Activity },
 ];
@@ -22,14 +20,14 @@ export default function Terminal() {
   const isMobile = useIsMobile();
   const [open, setOpen] = useState(() => !isMobile);
   const [height, setHeight] = useState(224);
-  const [activeTab, setActiveTab] = useState<TabId>("contact");
+  const [activeTab, setActiveTab] = useState<TabId>("about");
 
   useEffect(() => {
     if (isMobile) setOpen(false);
   }, [isMobile]);
 
   useEffect(() => {
-    if (isMobile && activeTab === "system") setActiveTab("contact");
+    if (isMobile && activeTab === "system") setActiveTab("about");
   }, [isMobile, activeTab]);
 
   const tabs = isMobile ? TABS.filter((tab) => tab.id !== "system") : TABS;
@@ -119,7 +117,6 @@ export default function Terminal() {
             isMobile ? "flex-1" : ""
           }`}
         >
-          {activeTab === "contact" && <ContactMeTab />}
           {activeTab === "about" && <AboutMeTab />}
           {activeTab === "system" && <SystemStatusTab />}
         </div>
